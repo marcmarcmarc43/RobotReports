@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-cream: 255 248 240;
+    --color-orange: 232 93 44;
+    --color-brown-dark: 42 24 16;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: rgb(var(--color-cream));
+    color: rgb(var(--color-brown-dark));
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle grain overlay — adds warmth without being distracting */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  }
+
+  /* Smooth focus rings, warm color */
+  *:focus-visible {
+    outline: 2px solid rgb(var(--color-orange));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Better tap targets on mobile */
+  button, [role="button"], input[type="submit"], label {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .question-card {
+    @apply bg-white rounded-2xl p-6 sm:p-8 shadow-soft border border-brand-yellow-soft/40;
+    position: relative;
+    z-index: 2;
+  }
+
+  .option-button {
+    @apply w-full text-left px-5 py-4 rounded-xl border-2 border-brand-brown-soft/20 bg-cream-warm/40
+           text-brand-brown-dark font-medium transition-all duration-150
+           hover:border-brand-orange/60 hover:bg-cream-warm hover:-translate-y-0.5
+           active:translate-y-0 active:bg-brand-yellow-soft/40;
+  }
+
+  .option-button-selected {
+    @apply border-brand-orange bg-brand-orange text-white shadow-warm
+           hover:bg-brand-orange hover:border-brand-orange hover:-translate-y-0;
+  }
+
+  .text-input {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-brand-brown-soft/20 bg-cream-warm/30
+           text-brand-brown-dark placeholder:text-brand-brown-soft/70
+           focus:border-brand-orange focus:bg-white transition-colors duration-150
+           outline-none;
+  }
+
+  .submit-button {
+    @apply w-full px-8 py-5 rounded-2xl bg-brand-orange text-white font-display text-xl
+           shadow-warm-lg transition-all duration-150
+           hover:bg-brand-orange-soft hover:-translate-y-0.5 hover:shadow-warm-lg
+           active:translate-y-0 active:scale-[0.99]
+           disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+}
